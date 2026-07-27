@@ -1,0 +1,426 @@
+/* ========================================
+   DARK NEON THEME — Global Styles & Reset
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0a0a14;
+    --bg-card: rgba(15, 15, 25, 0.85);
+    --primary: #00f3ff;
+    --primary-glow: #00f3ff44;
+    --accent: #ff00ff;
+    --accent-glow: #ff00ff44;
+    --text: #e0e0ff;
+    --text-muted: #8a8aff;
+    --border: #2a2a44;
+    --border-radius: 14px;
+    --shadow: 0 20px 60px rgba(0, 243, 255, 0.12);
+    --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --font-mono: 'Courier New', Courier, monospace;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at 20% 50%, #1a1a2e 0%, var(--bg) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* Subtle animated grid background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+        linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ========================================
+   Navigation
+======================================== */
+
+nav {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem 2rem;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 1.05rem;
+    font-family: var(--font-mono);
+    padding: 0.7rem 1.6rem;
+    border-radius: 8px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 1px;
+}
+
+nav ul li a::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+    transition: left 0.5s;
+}
+
+nav ul li a:hover::before {
+    left: 100%;
+}
+
+nav ul li a:hover {
+    color: var(--primary);
+    box-shadow: 0 0 15px var(--primary-glow);
+    transform: translateY(-2px);
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 70%;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: transform 0.3s;
+}
+
+nav ul li a:hover::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* ========================================
+   Register Page (Form)
+======================================== */
+
+/* Hide <br> tags so we control spacing with CSS */
+form br {
+    display: none;
+}
+
+form {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 3rem;
+    max-width: 720px;
+    margin: 2.5rem auto;
+    position: relative;
+    overflow: hidden;
+}
+
+form::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+form::after {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, var(--primary-glow), transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+form > * {
+    position: relative;
+    z-index: 1;
+}
+
+form::before {
+    content: "REGISTER";
+    display: block;
+    text-align: center;
+    font-size: 1.6rem;
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: var(--font-mono);
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form input[type="date"],
+form input[type="file"] {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+    margin-bottom: 1.3rem;
+}
+
+form input[type="text"]::placeholder,
+form input[type="email"]::placeholder,
+form input[type="password"]::placeholder {
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="password"]:focus,
+form input[type="date"]:focus,
+form input[type="file"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* Gender radio buttons */
+label[for="male"],
+label[for="female"] {
+    display: inline-block;
+    font-weight: 500;
+    margin-bottom: 0;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+input[name="gender"] {
+    accent-color: var(--primary);
+    cursor: pointer;
+    margin-right: 1.2rem;
+    width: auto;
+    transform: scale(1.3);
+}
+
+/* Form Buttons */
+form button {
+    padding: 0.9rem 3rem;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font-mono);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 0.6rem;
+    position: relative;
+    overflow: hidden;
+}
+
+form button[type="submit"] {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: var(--bg);
+    box-shadow: 0 8px 25px rgba(0, 243, 255, 0.3);
+    font-weight: 700;
+}
+
+form button[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+form button[type="submit"]:hover::before {
+    left: 100%;
+}
+
+form button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 243, 255, 0.4);
+}
+
+form button[type="reset"] {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1.5px solid var(--border);
+}
+
+form button[type="reset"]:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   About Page
+======================================== */
+
+/* Target direct children of body (only on about.html) */
+body > h1 {
+    font-size: 3rem;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px var(--primary-glow);
+    position: relative;
+}
+
+body > h1::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    margin: 0.8rem auto 0;
+    border-radius: 3px;
+}
+
+body > h2 {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-family: var(--font-mono);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+body > p {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto 2.5rem auto;
+    text-align: center;
+    padding: 0 1.5rem;
+}
+
+body > img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 40px var(--primary-glow);
+    transition: var(--transition);
+    display: block;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+body > img::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    box-sizing: border-box;
+    animation: spin 8s linear infinite;
+}
+
+body > img:hover {
+    transform: scale(1.1) rotate(5deg);
+    border-color: var(--accent);
+    box-shadow: 0 0 50px var(--accent-glow);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+
+    form {
+        padding: 1.8rem;
+        margin: 1rem;
+    }
+
+    body > h1 {
+        font-size: 2.2rem;
+    }
+
+    body > img {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav ul {
+        gap: 0.3rem;
+    }
+
+    form {
+        padding: 1.3rem;
+    }
+
+    body > h1 {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+}
